@@ -134,12 +134,12 @@
           opacity 0.6s ease,
           transform 0.6s ease;
       }
-      #toast.success {
+      #toast.btn-success {
         background: var(--amber-light);
         color: #78350f;
         border-left: 4px solid var(--amber);
       }
-      #toast.error {
+      #toast.btn-error {
         background: var(--danger-light);
         color: #7f1d1d;
         border-left: 4px solid var(--danger);
@@ -319,11 +319,11 @@
         cursor: not-allowed;
       }
       .btn-primary {
-        background: var(--primary);
+        background: #8B5CF6;
         color: #fff;
       }
       .btn-primary:hover:not(:disabled) {
-        background: var(--primary-dark);
+        background: #7C3AED;
       }
       .btn-ghost {
         background: transparent;
@@ -334,8 +334,18 @@
         border-color: var(--primary);
         color: var(--primary);
       }
+      .btn-success {
+        background: #F59E0B;
+        color: #fff;
+        font-size: 0.8125rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 0.4rem;
+      }
+      .btn-success:hover:not(:disabled) {
+        background: #D97706;
+      }
       .btn-edit {
-        background: var(--amber);
+        background: #F59E0B;
         color: #fff;
         font-size: 0.8125rem;
         padding: 0.35rem 0.75rem;
@@ -805,13 +815,13 @@
       const freeEl = document.getElementById("free-count");
 
       // ── Toast ────────────────────────────────────────────────
-      function showToast(msg, type = "success") {
+      function showToast(msg, type = "btn-success") {
         const toast = document.getElementById("toast");
         clearTimeout(toastTimer);
         clearTimeout(toastCleanup);
         document.getElementById("toast-msg").textContent = msg;
         document.getElementById("toast-icon").textContent =
-          type === "success" ? "✓" : "✕";
+          type === "btn-success" ? "✓" : "✕";
         toast.className = "";
         void toast.offsetWidth;
         toast.className = `visible ${type}`;
@@ -859,7 +869,7 @@
           f.classList.add("invalid");
           f.focus();
           document.getElementById("err-title").classList.add("show");
-          showToast("Course title is required.", "error");
+          showToast("Course title is required.", "btn-error");
           return false;
         }
         return true;
@@ -954,7 +964,7 @@
           emptyEl.style.display = "flex";
           showToast(
             "Could not reach the server. Is it running on port 4000?",
-            "error",
+            "btn-error",
           );
         }
       }
@@ -982,40 +992,30 @@
           resetForm();
           await loadCourses();
         } catch (err) {
-          showToast(err.message, "error");
+          showToast(err.message, "btn-error");
         } finally {
           setSubmitting(false);
         }
       });
 
-      // ── Delete (via event delegation) ────────────────────────
-      coursesGrid.addEventListener("click", async (e) => {
-        const deleteBtn = e.target.closest('[data-action="delete"]');
+      // ── Edit (via event delegation) ──────────────────────────
+      coursesGrid.addEventListener("click", (e) => {
         const editBtn = e.target.closest('[data-action="edit"]');
-
-        if (editBtn) {
-          startEdit(editBtn.dataset.id);
-        }
-
-        if (deleteBtn) {
-          const id = deleteBtn.dataset.id;
-          const title = deleteBtn.dataset.title;
-          if (!confirm(`Delete "${title}"?\nThis action cannot be undone.`))
-            return;
-          deleteBtn.disabled = true;
-          deleteBtn.textContent = "…";
-          try {
-            await apiFetch(`${API}/${id}`, { method: "DELETE" });
-            showToast("Course deleted.");
-            if (editingId === id) cancelEdit();
-            await loadCourses();
-          } catch (err) {
-            showToast(err.message, "error");
-            deleteBtn.disabled = false;
-            deleteBtn.textContent = "Delete";
-          }
-        }
+        if (editBtn) startEdit(editBtn.dataset.id);
       });
+
+      // ── Delete ────────────────────────────────────────────────
+      async function handleDelete(id, title) {
+        if (!confirm(`Delete "${title}"?\nThis action cannot be undone.`)) return;
+        try {
+          await apiFetch(`${API}/${id}`, { method: "DELETE" });
+          showToast("Course deleted.");
+          if (editingId === id) cancelEdit();
+          await loadCourses();
+        } catch (err) {
+          showToast(err.message, "btn-error");
+        }
+      }
 
       // ── Render ────────────────────────────────────────────────
       function esc(str) {
@@ -1093,11 +1093,9 @@
               >Edit</button>
               <button
                 class="btn btn-delete"
-                data-action="delete"
-                data-id="${esc(c.id)}"
-                data-title="${esc(c.title)}"
-                aria-label="Delete ${esc(c.title)}"
-              >Delete</button>
+                onclick="handleDelete('${esc(c.id)}', '${esc(c.title)}')"
+                aria-label="Remove ${esc(c.title)}"
+              >Remove</button>
             </div>
           </div>
         </div>`;
