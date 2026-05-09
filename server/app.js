@@ -4,16 +4,13 @@ const coursesRoutes = require("./routes/course.routes.js");
 
 const app = express();
 
-const allowedOrigins = ["http://localhost:3000", "http://localhost:5000"];
+const localhostOrigin = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 app.use(
   cors({
     origin: function (origin, callback) {
-      if (!origin) return callback(null, true);
-      if (allowedOrigins.indexOf(origin) === -1) {
-        return callback(new Error("Not allowed by CORS"), false);
-      }
-      return callback(null, true);
+      if (!origin || localhostOrigin.test(origin)) return callback(null, true);
+      callback(new Error("Not allowed by CORS"), false);
     },
   }),
 );

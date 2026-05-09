@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeCraftHub — Learning Management Platform</title>
+    <style>
+      /* ── Variables ───────────────────────────────────────── */
+      :root {
+        --primary: #8b5cf6;
+        --primary-dark: #7c3aed;
+        --primary-light: #ede9fe;
+        --amber: #f59e0b;
+        --amber-light: #fef3c7;
+        --danger: #ef4444;
+        --danger-light: #fee2e2;
+        --green-light: #d1fae5;
+        --green-dark: #065f46;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --bg: #f3f4f6;
+        --white: #ffffff;
+        --radius: 0.625rem;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      /* ── Reset ───────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      /* ── Header ──────────────────────────────────────────── */
+      header {
+        background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        color: #fff;
+        padding: 1.5rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 12px rgba(109, 40, 217, 0.35);
+      }
+      .header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .header-brand h1 {
+        font-size: 1.375rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .header-brand p {
+        font-size: 0.8125rem;
+        opacity: 0.8;
+        margin-top: 2px;
+      }
+      #stats-bar {
+        display: flex;
+        gap: 1.25rem;
+      }
+      .stat {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: var(--radius);
+        padding: 0.375rem 0.875rem;
+      }
+      .stat-number {
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.6875rem;
+        opacity: 0.75;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      /* ── Toast ───────────────────────────────────────────── */
+      #toast {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 999;
+        min-width: 280px;
+        max-width: 380px;
+        padding: 0.875rem 1.125rem;
+        border-radius: var(--radius);
+        font-size: 0.875rem;
+        font-weight: 500;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+        opacity: 0;
+        transform: translateY(-12px);
+        pointer-events: none;
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+      #toast.visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      #toast.hiding {
+        opacity: 0;
+        transform: translateY(-12px);
+        pointer-events: none;
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      #toast.success {
+        background: var(--amber-light);
+        color: #78350f;
+        border-left: 4px solid var(--amber);
+      }
+      #toast.error {
+        background: var(--danger-light);
+        color: #7f1d1d;
+        border-left: 4px solid var(--danger);
+      }
+      .toast-icon {
+        flex-shrink: 0;
+        font-size: 1rem;
+        margin-top: 1px;
+      }
+      .toast-close {
+        margin-left: auto;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.1rem;
+        line-height: 1;
+        color: inherit;
+        opacity: 0.6;
+        flex-shrink: 0;
+      }
+      .toast-close:hover {
+        opacity: 1;
+      }
+
+      /* ── Layout ──────────────────────────────────────────── */
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+        display: grid;
+        gap: 1.75rem;
+      }
+
+      /* ── Card shell ──────────────────────────────────────── */
+      .card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+      }
+      .card-header {
+        padding: 1.125rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .card-title {
+        font-size: 1rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .card-body {
+        padding: 1.5rem;
+      }
+
+      /* ── Edit banner ─────────────────────────────────────── */
+      #edit-banner {
+        display: none;
+        align-items: center;
+        gap: 0.625rem;
+        background: var(--primary-light);
+        border: 1.5px solid var(--primary);
+        border-radius: calc(var(--radius) - 2px);
+        padding: 0.625rem 1rem;
+        font-size: 0.875rem;
+        color: var(--primary-dark);
+        font-weight: 500;
+        margin-bottom: 1.25rem;
+      }
+      #edit-banner.show {
+        display: flex;
+      }
+
+      /* ── Form grid ───────────────────────────────────────── */
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 1rem;
+      }
+      .fg {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      .fg.span2 {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      label .req {
+        color: var(--danger);
+        margin-left: 2px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.6rem 0.875rem;
+        border: 1.5px solid var(--border);
+        border-radius: 0.5rem;
+        font-size: 0.9375rem;
+        font-family: inherit;
+        color: var(--text);
+        background: var(--white);
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #9ca3af;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+      }
+      input.invalid,
+      select.invalid,
+      textarea.invalid {
+        border-color: var(--danger);
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 76px;
+      }
+
+      .field-error {
+        font-size: 0.75rem;
+        color: var(--danger);
+        margin-top: 0.15rem;
+        display: none;
+      }
+      .field-error.show {
+        display: block;
+      }
+
+      /* ── Buttons ─────────────────────────────────────────── */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        padding: 0.6rem 1.25rem;
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.14s,
+          opacity 0.14s,
+          transform 0.1s;
+        white-space: nowrap;
+        font-family: inherit;
+      }
+      .btn:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-primary:hover:not(:disabled) {
+        background: var(--primary-dark);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--muted);
+        border: 1.5px solid var(--border);
+      }
+      .btn-ghost:hover:not(:disabled) {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+      .btn-edit {
+        background: var(--amber);
+        color: #fff;
+        font-size: 0.8125rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 0.4rem;
+      }
+      .btn-edit:hover:not(:disabled) {
+        background: #d97706;
+      }
+      .btn-delete {
+        background: var(--danger);
+        color: #fff;
+        font-size: 0.8125rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 0.4rem;
+      }
+      .btn-delete:hover:not(:disabled) {
+        background: #dc2626;
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      /* ── Section header ──────────────────────────────────── */
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .section-title {
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .count-pill {
+        background: var(--primary-light);
+        color: var(--primary-dark);
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.15rem 0.6rem;
+        border-radius: 9999px;
+      }
+
+      /* ── Loading ─────────────────────────────────────────── */
+      #loading {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        padding: 3.5rem 1rem;
+        gap: 1rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .spinner {
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 3px solid var(--primary-light);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 0.65s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ── Empty state ─────────────────────────────────────── */
+      #empty-state {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        padding: 3.5rem 1rem;
+        gap: 0.75rem;
+        color: var(--muted);
+        text-align: center;
+      }
+      .empty-icon {
+        font-size: 3.25rem;
+      }
+      .empty-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .empty-sub {
+        font-size: 0.875rem;
+      }
+
+      /* ── Course grid ─────────────────────────────────────── */
+      #courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(296px, 1fr));
+        gap: 1rem;
+      }
+
+      /* ── Course card ─────────────────────────────────────── */
+      .course-card {
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        display: flex;
+        flex-direction: column;
+        transition:
+          box-shadow 0.15s,
+          transform 0.15s;
+      }
+      .course-card:hover {
+        box-shadow: var(--shadow);
+        transform: translateY(-2px);
+      }
+
+      .cc-body {
+        padding: 1.125rem 1.25rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .cc-footer {
+        padding: 0.875rem 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .cc-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .cc-title {
+        font-size: 0.9375rem;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      /* Level badges */
+      .lvl {
+        font-size: 0.6875rem;
+        font-weight: 700;
+        padding: 0.2rem 0.55rem;
+        border-radius: 9999px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .lvl-Beginner {
+        background: var(--green-light);
+        color: var(--green-dark);
+      }
+      .lvl-Intermediate {
+        background: var(--amber-light);
+        color: #78350f;
+      }
+      .lvl-Advanced {
+        background: var(--danger-light);
+        color: #7f1d1d;
+      }
+
+      .cc-desc {
+        font-size: 0.8375rem;
+        color: var(--muted);
+        line-height: 1.5;
+        display: -webkit-box;
+        line-clamp: 2;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .cc-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.875rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .cc-meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .cc-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+      }
+      .tag {
+        background: var(--primary-light);
+        color: var(--primary-dark);
+        font-size: 0.6875rem;
+        font-weight: 500;
+        padding: 0.15rem 0.5rem;
+        border-radius: 0.3rem;
+      }
+
+      .cc-price {
+        font-size: 1.0625rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+      .cc-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      /* ── Responsive ──────────────────────────────────────── */
+      @media (max-width: 640px) {
+        header {
+          padding: 1rem;
+          position: static;
+        }
+        .header-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        #stats-bar {
+          gap: 0.625rem;
+        }
+        main {
+          padding: 1rem 0.875rem 2rem;
+        }
+        .card-body {
+          padding: 1rem;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        #courses-grid {
+          grid-template-columns: 1fr;
+        }
+        #toast {
+          left: 0.875rem;
+          right: 0.875rem;
+          min-width: 0;
+          top: 0.875rem;
+        }
+        .form-actions {
+          flex-direction: column;
+        }
+        .form-actions .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+      @media (min-width: 641px) and (max-width: 900px) {
+        #courses-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── Header ──────────────────────────────────────────── -->
+    <header>
+      <div class="header-inner">
+        <div class="header-brand">
+          <h1>CodeCraftHub</h1>
+          <p>Your Learning Management Platform</p>
+        </div>
+        <div id="stats-bar">
+          <div class="stat">
+            <div class="stat-number" id="total-count">—</div>
+            <div class="stat-label">Courses</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" id="free-count">—</div>
+            <div class="stat-label">Free</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Toast notification ──────────────────────────────── -->
+    <div id="toast" role="alert" aria-live="polite">
+      <span class="toast-icon" id="toast-icon"></span>
+      <span id="toast-msg"></span>
+      <button class="toast-close" onclick="hideToast()" aria-label="Close">
+        ✕
+      </button>
+    </div>
+
+    <!-- ── Main ────────────────────────────────────────────── -->
+    <main>
+      <!-- Add / Edit form -->
+      <div class="card" id="form-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span id="form-icon">＋</span>
+            <span id="form-heading">Add New Course</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="edit-banner">
+            ✏️ &nbsp;Editing mode — update fields then click
+            <strong>Save Changes</strong>
+          </div>
+
+          <form id="course-form" novalidate autocomplete="off">
+            <div class="form-grid">
+              <div class="fg span2">
+                <label for="f-title"
+                  >Course Title <span class="req">*</span></label
+                >
+                <input
+                  id="f-title"
+                  type="text"
+                  placeholder="e.g. Intro to Node.js"
+                />
+                <span class="field-error" id="err-title"
+                  >Title is required.</span
+                >
+              </div>
+
+              <div class="fg span2">
+                <label for="f-desc">Description</label>
+                <textarea
+                  id="f-desc"
+                  placeholder="What will students learn?"
+                ></textarea>
+              </div>
+
+              <div class="fg">
+                <label for="f-author">Author</label>
+                <input id="f-author" type="text" placeholder="e.g. Jane Doe" />
+              </div>
+
+              <div class="fg">
+                <label for="f-level">Level</label>
+                <select id="f-level">
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+
+              <div class="fg">
+                <label for="f-lang">Language</label>
+                <input id="f-lang" type="text" placeholder="e.g. en" />
+              </div>
+
+              <div class="fg">
+                <label for="f-duration">Duration (hours)</label>
+                <input
+                  id="f-duration"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="e.g. 6"
+                />
+              </div>
+
+              <div class="fg">
+                <label for="f-price">Price (USD)</label>
+                <input
+                  id="f-price"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="e.g. 19.99"
+                />
+              </div>
+
+              <div class="fg span2">
+                <label for="f-tags"
+                  >Tags
+                  <span
+                    style="
+                      font-weight: 400;
+                      text-transform: none;
+                      font-size: 0.8rem;
+                    "
+                    >(comma separated)</span
+                  ></label
+                >
+                <input
+                  id="f-tags"
+                  type="text"
+                  placeholder="e.g. node, backend, express"
+                />
+              </div>
+            </div>
+            <!-- /form-grid -->
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                Add Course
+              </button>
+              <button
+                type="button"
+                class="btn btn-ghost"
+                id="cancel-btn"
+                style="display: none"
+                onclick="cancelEdit()"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Course list -->
+      <div class="card">
+        <div class="card-header">
+          <div class="section-head">
+            <span class="section-title">All Courses</span>
+            <span class="count-pill" id="course-count">0</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <!-- Loading -->
+          <div id="loading">
+            <div class="spinner"></div>
+            <span>Loading courses…</span>
+          </div>
+
+          <!-- Empty -->
+          <div id="empty-state">
+            <div class="empty-icon">📚</div>
+            <div class="empty-title">No courses yet</div>
+            <div class="empty-sub">
+              Use the form above to add your first course.
+            </div>
+          </div>
+
+          <!-- Grid -->
+          <div id="courses-grid"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ── Script ───────────────────────────────────────────── -->
+    <script>
+      "use strict";
+
+      // ── Config ───────────────────────────────────────────────
+      // Change port here if your server runs on a different one.
+      // macOS blocks port 5000 (AirPlay) — use 4000: PORT=4000 npm start
+      const API = "http://localhost:4000/api/courses";
+
+      // ── State ────────────────────────────────────────────────
+      let coursesMap = new Map(); // id → course object
+      let editingId = null;
+      let toastTimer = null;
+      let toastCleanup = null;
+
+      // ── DOM refs ─────────────────────────────────────────────
+      const form = document.getElementById("course-form");
+      const submitBtn = document.getElementById("submit-btn");
+      const cancelBtn = document.getElementById("cancel-btn");
+      const editBanner = document.getElementById("edit-banner");
+      const formHeading = document.getElementById("form-heading");
+      const formIcon = document.getElementById("form-icon");
+      const coursesGrid = document.getElementById("courses-grid");
+      const loadingEl = document.getElementById("loading");
+      const emptyEl = document.getElementById("empty-state");
+      const countEl = document.getElementById("course-count");
+      const totalEl = document.getElementById("total-count");
+      const freeEl = document.getElementById("free-count");
+
+      // ── Toast ────────────────────────────────────────────────
+      function showToast(msg, type = "success") {
+        const toast = document.getElementById("toast");
+        clearTimeout(toastTimer);
+        clearTimeout(toastCleanup);
+        document.getElementById("toast-msg").textContent = msg;
+        document.getElementById("toast-icon").textContent =
+          type === "success" ? "✓" : "✕";
+        toast.className = "";
+        void toast.offsetWidth;
+        toast.className = `visible ${type}`;
+        toastTimer = setTimeout(hideToast, 6000);
+      }
+      function hideToast() {
+        const toast = document.getElementById("toast");
+        toast.classList.remove("visible");
+        toast.classList.add("hiding");
+        toastCleanup = setTimeout(() => {
+          toast.className = "";
+        }, 700);
+      }
+
+      // ── Loading state ─────────────────────────────────────────
+      function setLoading(on) {
+        loadingEl.style.display = on ? "flex" : "none";
+        if (on) {
+          emptyEl.style.display = "none";
+          coursesGrid.innerHTML = "";
+        }
+      }
+
+      function setSubmitting(on) {
+        submitBtn.disabled = on;
+        submitBtn.textContent = on
+          ? editingId
+            ? "Saving…"
+            : "Adding…"
+          : editingId
+            ? "Save Changes"
+            : "Add Course";
+      }
+
+      // ── Validation ────────────────────────────────────────────
+      function clearValidation() {
+        document.getElementById("f-title").classList.remove("invalid");
+        document.getElementById("err-title").classList.remove("show");
+      }
+
+      function validate(data) {
+        clearValidation();
+        if (!data.title) {
+          const f = document.getElementById("f-title");
+          f.classList.add("invalid");
+          f.focus();
+          document.getElementById("err-title").classList.add("show");
+          showToast("Course title is required.", "error");
+          return false;
+        }
+        return true;
+      }
+
+      // ── Form helpers ──────────────────────────────────────────
+      function readForm() {
+        return {
+          title: document.getElementById("f-title").value.trim(),
+          description: document.getElementById("f-desc").value.trim(),
+          author: document.getElementById("f-author").value.trim(),
+          level: document.getElementById("f-level").value,
+          language: document.getElementById("f-lang").value.trim() || "en",
+          duration: Math.max(
+            1,
+            parseFloat(document.getElementById("f-duration").value) || 1,
+          ),
+          price: Math.max(
+            0,
+            parseFloat(document.getElementById("f-price").value) || 0,
+          ),
+          tags: document
+            .getElementById("f-tags")
+            .value.split(",")
+            .map((t) => t.trim())
+            .filter(Boolean),
+        };
+      }
+
+      function fillForm(c) {
+        document.getElementById("f-title").value = c.title ?? "";
+        document.getElementById("f-desc").value = c.description ?? "";
+        document.getElementById("f-author").value = c.author ?? "";
+        document.getElementById("f-level").value = c.level ?? "Beginner";
+        document.getElementById("f-lang").value = c.language ?? "en";
+        document.getElementById("f-duration").value = c.duration ?? "";
+        document.getElementById("f-price").value = c.price ?? "";
+        document.getElementById("f-tags").value = Array.isArray(c.tags)
+          ? c.tags.join(", ")
+          : "";
+      }
+
+      function resetForm() {
+        form.reset();
+        clearValidation();
+        editingId = null;
+        submitBtn.textContent = "Add Course";
+        cancelBtn.style.display = "none";
+        editBanner.classList.remove("show");
+        formHeading.textContent = "Add New Course";
+        formIcon.textContent = "＋";
+      }
+
+      function startEdit(id) {
+        const course = coursesMap.get(id);
+        if (!course) return;
+        editingId = id;
+        fillForm(course);
+        submitBtn.textContent = "Save Changes";
+        cancelBtn.style.display = "inline-flex";
+        editBanner.classList.add("show");
+        formHeading.textContent = "Edit Course";
+        formIcon.textContent = "✏️";
+        document
+          .getElementById("form-card")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function cancelEdit() {
+        resetForm();
+      }
+
+      // ── API calls ─────────────────────────────────────────────
+      async function apiFetch(url, options = {}) {
+        const res = await fetch(url, {
+          headers: { "Content-Type": "application/json" },
+          ...options,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok)
+          throw new Error(data.message || data.error || `HTTP ${res.status}`);
+        return data;
+      }
+
+      async function loadCourses() {
+        setLoading(true);
+        try {
+          const data = await apiFetch(API);
+          renderCourses(data.courses ?? []);
+        } catch (err) {
+          setLoading(false);
+          emptyEl.style.display = "flex";
+          showToast(
+            "Could not reach the server. Is it running on port 4000?",
+            "error",
+          );
+        }
+      }
+
+      // ── Form submit (create or update) ───────────────────────
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const payload = readForm();
+        if (!validate(payload)) return;
+        setSubmitting(true);
+        try {
+          if (editingId) {
+            await apiFetch(`${API}/${editingId}`, {
+              method: "PUT",
+              body: JSON.stringify(payload),
+            });
+            showToast("Course updated successfully!");
+          } else {
+            await apiFetch(API, {
+              method: "POST",
+              body: JSON.stringify(payload),
+            });
+            showToast("Course added successfully!");
+          }
+          resetForm();
+          await loadCourses();
+        } catch (err) {
+          showToast(err.message, "error");
+        } finally {
+          setSubmitting(false);
+        }
+      });
+
+      // ── Delete (via event delegation) ────────────────────────
+      coursesGrid.addEventListener("click", async (e) => {
+        const deleteBtn = e.target.closest('[data-action="delete"]');
+        const editBtn = e.target.closest('[data-action="edit"]');
+
+        if (editBtn) {
+          startEdit(editBtn.dataset.id);
+        }
+
+        if (deleteBtn) {
+          const id = deleteBtn.dataset.id;
+          const title = deleteBtn.dataset.title;
+          if (!confirm(`Delete "${title}"?\nThis action cannot be undone.`))
+            return;
+          deleteBtn.disabled = true;
+          deleteBtn.textContent = "…";
+          try {
+            await apiFetch(`${API}/${id}`, { method: "DELETE" });
+            showToast("Course deleted.");
+            if (editingId === id) cancelEdit();
+            await loadCourses();
+          } catch (err) {
+            showToast(err.message, "error");
+            deleteBtn.disabled = false;
+            deleteBtn.textContent = "Delete";
+          }
+        }
+      });
+
+      // ── Render ────────────────────────────────────────────────
+      function esc(str) {
+        if (str == null) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function fmtPrice(price) {
+        return Number(price) === 0 ? "Free" : `$${Number(price).toFixed(2)}`;
+      }
+
+      function renderCourses(courses) {
+        setLoading(false);
+
+        coursesMap = new Map(courses.map((c) => [c.id, c]));
+
+        const total = courses.length;
+        const free = courses.filter((c) => Number(c.price) === 0).length;
+        countEl.textContent = total;
+        totalEl.textContent = total;
+        freeEl.textContent = free;
+
+        if (total === 0) {
+          emptyEl.style.display = "flex";
+          coursesGrid.innerHTML = "";
+          return;
+        }
+
+        emptyEl.style.display = "none";
+        coursesGrid.innerHTML = courses
+          .map((c) => {
+            const tags =
+              Array.isArray(c.tags) && c.tags.length
+                ? `<div class="cc-tags">${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>`
+                : "";
+            const desc = c.description
+              ? `<p class="cc-desc">${esc(c.description)}</p>`
+              : "";
+            const levelClass = [
+              "Beginner",
+              "Intermediate",
+              "Advanced",
+            ].includes(c.level)
+              ? c.level
+              : "Beginner";
+
+            return `
+        <div class="course-card">
+          <div class="cc-body">
+            <div class="cc-top">
+              <h3 class="cc-title">${esc(c.title)}</h3>
+              <span class="lvl lvl-${esc(levelClass)}">${esc(c.level)}</span>
+            </div>
+            ${desc}
+            <div class="cc-meta">
+              <span>👤 ${esc(c.author || "Unknown")}</span>
+              <span>⏱ ${esc(String(c.duration))}h</span>
+              <span>🌐 ${esc(c.language || "en").toUpperCase()}</span>
+            </div>
+            ${tags}
+          </div>
+          <div class="cc-footer">
+            <span class="cc-price">${esc(fmtPrice(c.price))}</span>
+            <div class="cc-actions">
+              <button
+                class="btn btn-edit"
+                data-action="edit"
+                data-id="${esc(c.id)}"
+                aria-label="Edit ${esc(c.title)}"
+              >Edit</button>
+              <button
+                class="btn btn-delete"
+                data-action="delete"
+                data-id="${esc(c.id)}"
+                data-title="${esc(c.title)}"
+                aria-label="Delete ${esc(c.title)}"
+              >Delete</button>
+            </div>
+          </div>
+        </div>`;
+          })
+          .join("");
+      }
+
+      // ── Boot ──────────────────────────────────────────────────
+      loadCourses();
+    </script>
+  </body>
+</html>

@@ -1,32 +1,97 @@
 [
   {
-    "id": "seed1",
-    "title": "Intro to Node.js",
-    "description": "Learn the basics of Node.js and Express to build REST APIs.",
+    "id": "seed2",
+    "title": "React from Zero to Hero",
+    "description": "A complete React course covering components, hooks (useState, useEffect, useContext), React Router, and state management with Redux Toolkit. Build 3 real-world projects by the end.",
+    "level": "Intermediate",
+    "tags": [
+      "react",
+      "javascript",
+      "frontend",
+      "hooks",
+      "redux"
+    ],
+    "language": "en",
+    "duration": 14,
+    "price": 49.99,
+    "author": "Sarah Mitchell",
+    "createdAt": "2024-02-05T09:30:00.000Z",
+    "updatedAt": "2024-02-05T09:30:00.000Z"
+  },
+  {
+    "id": "seed3",
+    "title": "Advanced TypeScript for Developers",
+    "description": "Deep dive into TypeScript's advanced type system — generics, mapped types, conditional types, decorators, and module augmentation. Designed for developers who already know TypeScript basics.",
+    "level": "Advanced",
+    "tags": [
+      "typescript",
+      "javascript",
+      "types",
+      "frontend",
+      "backend"
+    ],
+    "language": "en",
+    "duration": 10,
+    "price": 59.99,
+    "author": "Alex Carter",
+    "createdAt": "2024-03-12T11:00:00.000Z",
+    "updatedAt": "2024-03-12T11:00:00.000Z"
+  },
+  {
+    "id": "seed4",
+    "title": "Full-Stack MongoDB & Mongoose",
+    "description": "Learn to design NoSQL schemas, write efficient queries, use aggregation pipelines, and integrate MongoDB with Express through Mongoose. Includes indexing strategies and real-world data modelling exercises.",
+    "level": "Intermediate",
+    "tags": [
+      "mongodb",
+      "mongoose",
+      "database",
+      "nosql",
+      "backend"
+    ],
+    "language": "en",
+    "duration": 8,
+    "price": 34.99,
+    "author": "Priya Nair",
+    "createdAt": "2024-04-18T14:00:00.000Z",
+    "updatedAt": "2024-04-18T14:00:00.000Z"
+  },
+  {
+    "id": "seed5",
+    "title": "Git & GitHub: Professional Workflow 😍",
+    "description": "Master Git from the command line — branching strategies, rebasing, cherry-picking, resolving merge conflicts, pull request workflows, GitHub Actions for CI/CD, and protecting your main branch.",
     "level": "Beginner",
     "tags": [
-      "node",
-      "backend",
-      "express"
+      "git",
+      "github",
+      "devops",
+      "version-control",
+      "ci-cd"
     ],
     "language": "en",
     "duration": 4,
-    "price": 19.99,
-    "author": "Codecrafthub",
-    "createdAt": "2024-01-01T00:00:00.000Z",
-    "updatedAt": "2024-01-01T00:00:00.000Z"
+    "price": 0,
+    "author": "Mohd Shoaib Ansari",
+    "createdAt": "2024-05-01T07:00:00.000Z",
+    "updatedAt": "2026-05-09T20:53:00.878Z"
   },
   {
-    "id": "moys791f96jay",
-    "title": "Safe Update",
-    "description": "",
-    "level": "Beginner",
-    "tags": [],
+    "id": "moytc71n4mfpt",
+    "title": "Ultimate JavaScript Course 2026 🔥",
+    "description": "Master modern JavaScript from the ground up — variables, functions, DOM manipulation, async/await, Promises, Fetch API, ES6+ features, and OOP. Includes 20+ coding challenges and 5 real projects.",
+    "level": "Intermediate",
+    "tags": [
+      "javascript",
+      "es6",
+      "dom",
+      "async",
+      "frontend"
+    ],
     "language": "en",
-    "duration": 1,
-    "price": 99,
-    "author": "Codecrafthub",
-    "createdAt": "2026-05-09T20:13:23.715Z",
-    "updatedAt": "2026-05-09T20:13:23.734Z"
+    "duration": 22,
+    "price": 99.99,
+    "author": "Jonas Schmedtmann",
+    "createdAt": "2026-05-09T20:45:14.027Z",
+    "updatedAt": "2026-05-09T20:49:49.704Z"
   }
 ]
